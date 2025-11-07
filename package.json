@@ -1,10 +1,12 @@
 {
   "name": "restaurant-page",
   "version": "1.0.0",
-  "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "webpack",
+    "dev": "webpack serve",
+    "deploy": "git subtree push --prefix dist origin gh-pages"
   },
   "keywords": [],
   "author": "",
@@ -17,5 +19,17 @@
     "webpack": "^5.102.1",
     "webpack-cli": "^6.0.1",
     "webpack-dev-server": "^5.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sean-Murphy98/todo-list.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sean-Murphy98/todo-list/issues"
+  },
+  "homepage": "https://github.com/Sean-Murphy98/todo-list#readme",
+  "description": "",
+  "dependencies": {
+    "date-fns": "^4.1.0"
   }
 }

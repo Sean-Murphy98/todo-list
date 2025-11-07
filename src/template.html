@@ -3,18 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurant Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <title>Admin Dashboard</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <button id="home-btn" class="navBtn">Home</button>
-            <button id="menu-btn" class="navBtn">Menu</button>
-            <button id="about-btn" class="navBtn">About</button>
-        </nav>
-        <div id="content">
-        
+    <div id="fullContainer">
+        <div id="sidebarContainer">
+            <div id="brandingContainer">
+                <img src="./view-dashboard.svg" height="40"width="40" class="filter-white">
+                <h2>To Do List</h2>
+            </div>
+            <div id="navigationContainer">
+                <h3>My Projects</h3>
+                <div id="projectList">
+                </div>
+            </div>
         </div>
-    </header>
+        <div id="headerContainer">
+            <div id="header-buttons">
+                <button>New</button>
+                <button>Upload</button>
+                <button>Share</button>
+            </div>
+        </div>
+        <div id="mainContentContainer">
+            <div id="projects-board">
+                <h3>Your Projects</h3>
+                <div id="projects-container">
+                    <div>Super Cool Project</div>
+                    <div>Super Cool Project</div>
+                    <div>Super Cool Project</div>
+                    <div>Super Cool Project</div>
+                    <div>Super Cool Project</div>
+                    <div>Super Cool Project</div>
+                </div>
+            </div>               
+        </div>
+    </div>
 </body>
 </html>

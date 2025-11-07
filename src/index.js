@@ -1,26 +1,17 @@
-import { contentCreation } from "./indexcontent";
-import { menuCreation } from "./menu";
-import { aboutCreation } from "./about";
 import './styles.css';
-alert("Wow!")
-document.addEventListener('DOMContentLoaded', () => {
-    contentCreation();
-    const navButtons = document.querySelectorAll('.navBtn');
-    const container = document.getElementById('content');
-    navButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            while (container.hasChildNodes()) {
-                container.removeChild(container.firstChild);
-            }
-            if (button.id === 'menu-btn') {
-                menuCreation();
-            }
-            else if (button.id === 'home-btn') {
-                contentCreation();
-            }
-            else if (button.id === 'about-btn') {
-                aboutCreation();
-            }
-        });
-    });
-});
+import { compareAsc, format } from "date-fns";
+import { Task } from './classes/tasks.js';
+import { Project, ProjectList } from './classes/projects.js';
+import { displayProjects } from './display/displayProjects.js';
+
+function createDefaultProject() {
+    const defaultProject = new Project("My Project");
+    return defaultProject;
+}
+// Initial Setup
+const setup = (() => {
+    const projectList = new ProjectList();
+    let currentProject = createDefaultProject();
+    projectList.addProject(currentProject);
+    displayProjects(projectList.projects);
+})();
