@@ -1,35 +1,53 @@
+/*Imports*/
 @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+/*Variables*/
+:root{
+    --Sidebar-Color: #d8e4e5;
+    --Logo-And-ButtonsText-Color: white;
+    --Content-Blue: #1992d4;
+
+    /*Sizes*/
+    --Rounded-Corners: 10px;
+}
 *{
     font-family: "Roboto",serif;
     box-sizing: border-box;
     margin: 0px;
     padding: 0px;
 }
+body {
+    min-height: 100vh;
+}
 #fullContainer{
     display: grid;
-    height: 100vh;
+    height: 100%;
+    min-height: inherit;
     grid-template: 1fr 5fr / 1.25fr 5fr;
     grid-template-areas:
         "sidebar header"
         "sidebar main-content"
 }
 #sidebarContainer{
-    padding-top: 25px;
-    padding-left: 20px;
-    background-color: #e2e8f0;
+    padding-left: 25px;
+    background-color: var(--Sidebar-Color);
     grid-area: sidebar;
     color: white;
     display: grid;  
-    grid-template-rows: 1fr 8fr;
+    grid-template-rows: 1fr 5fr;
     gap: 25px;
 }
 .filter-white{
     filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(267deg) brightness(107%) contrast(101%);
 }
 #brandingContainer{
-    color: white;
+    color: var(--Logo-And-ButtonsText-Color);
     align-items: center;
     display: flex;
+    gap: 6px;
 }
 #navigationContainer{
     display: flex;
@@ -38,55 +56,86 @@
     flex-direction: column;
     align-items: flex-start;
 }
+#projectListHeader.active{
+    color: var(--Logo-And-ButtonsText-Color);
+    align-items: center;
+    display: flex;
+    gap: 30px;
+}
+#projectListHeader{
+    display: none;
+}
+#projectList{
+    padding-left: 8px;
+}
+#newProjectContainer{
+    display: none;
+}
+#newProjectContainer.active{
+    display: flex;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+#newProject:focus-within{
+    outline: 3px solid var(--Content-Blue);
+    border-radius: var(--Rounded-Corners);
+}
+#newProject{
+    display: flex;
+}
+#prjName{
+    padding: 5px;
+    border-radius: 8px 0px 0px 8px;
+    border: hidden;
+}
+#confirmAddProjectBtn{
+    border-radius: 0px 8px 8px 0px;
+}
+#newProject > button{
+    border: hidden;
+    padding: 10px;
+}
+#newProject > button:active{
+    background-color: var(--Content-Blue);
+    color: var(--Logo-And-ButtonsText-Color);
+}
 #headerContainer{
     padding-top: 25px;
-    padding-left: 20px;
     grid-area: header;
-    display: grid;
-    grid-template: 1fr 1fr/ 1fr 1fr 1fr 1fr 1fr 1fr;
-    background-color: white   ;
+    margin: 10px;
+    background-color: white;
 }
 #mainContentContainer{
     background-color: #1992d4;
     grid-area: main-content;
     display: grid;
-    grid-template: 1fr 1fr / 1fr 1fr 1fr 1fr 1fr;
     padding-top: 15px;
     padding-left: 10px;
 }
-#header-search{
-    grid-column: 1/4;
+
+#addBtn{
+    border: none;
+    background-color: #d9e5e6;
+    padding: 5px 10px;
+}   
+#addBtn:hover{
+    cursor: pointer;
+    background-color: black;
+    border-radius: var(--Rounded-Corners);
 }
-#header-user-info{
-    grid-column: 4/6;
-    justify-self: end;
-}
-#header-greeting{
-    grid-column: 1/3;
-}
-#header-buttons{
-    grid-column: 3/6;
-    justify-self: end;
-}
-button {
-    border-radius: 10px;
+#newTask{
+    border-radius: var(--Rounded-Corners);
     background-color: #1992d4;
     padding: 5px 10px;
-    color: white;
+    color: var(--Logo-And-ButtonsText-Color);
 }
-#projects-board{
-    grid-area: 1 / 1 / 3 / 5;
-}
-#announements{
-    grid-area: 1 / 5 / 2 / 6;
-}
-#trending{
-    grid-area: 2 / 5 / 3 / 6;
-}
-#projects-container{
+
+#task-container{
+    margin-top: 10px;
     height: 90%;
     display: grid;
     grid-template: 1fr 1fr / 1fr 1fr 1fr;
+    grid-auto-rows:  1fr
 }
 .project-button{
     padding-top: 10px;
@@ -99,8 +148,29 @@ button {
     width: 100%;
     font-size: 20px;
 }
-#projectList{
+
+#taskDialogContainer{
     display: flex;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    z-index: 1;
+}
+#taskDialog:open{
+    display: flex;
+    align-self: center;
+    justify-self: center;
+    border-radius: 10px;
+}
+#newTaskForm{
+    display: flex;
+    gap: 15px;
     flex-direction: column;
+    padding: 15px;
+    min-width: 600px;
+    border-radius: 8px;
+}
+#formInputs > *{
     width: 100%;
 }
