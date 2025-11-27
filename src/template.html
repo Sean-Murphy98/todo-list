@@ -1,73 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
     <title>To Do</title>
-</head>
-<body>
+  </head>
+  <body>
     <div id="fullContainer">
-        <div id="sidebarContainer">
-            <div id="brandingContainer">
-                <img src="./view-dashboard.svg" height="40"width="40" class="filter-white">
-                <h2>To Do List</h2>
-            </div>
-            <div id="navigationContainer">
-                <div>
-                    <div id="projectListHeader" class="active">
-                        <h3>My Projects</h3>
-                        <button id="addBtn"><img src="./plus-box-outline.svg" height="45"width="45" class="filter-white"></button>
-                    </div>
-                    <div id="newProjectContainer">
-                        <form id="newProject">                        
-                            <input type="text" id="prjName" minlength="3" maxlength="100" placeholder="Project Name" required>
-                            <button value="cancel" formnovalidate>Cancel</button>
-                            <button id="confirmAddProjectBtn" type="submit">Confirm</button>
-                        </form>
-                    </div>
-                </div>
-                <div id="projectList">
-                </div>
-            </div>
+      <div id="sidebarContainer">
+        <div id="brandingContainer">
+          <img
+            src="./view-dashboard.svg"
+            height="40"
+            width="40"
+            class="filter-white"
+          />
+          <h2>To Do List</h2>
         </div>
-        <div id="headerContainer">
-            <div id="header-buttons">
-                <button id="newTask">New Task</button>
+        <div id="navigationContainer">
+          <div>
+            <div id="projectListHeader" class="active">
+              <h3>My Projects</h3>
+              <button id="addBtn">
+                <img
+                  src="./plus-box-outline.svg"
+                  height="45"
+                  width="45"
+                  class="filter-white"
+                />
+              </button>
             </div>
+            <div id="newProjectContainer">
+              <form id="newProject">
+                <input
+                  type="text"
+                  id="prjName"
+                  minlength="3"
+                  maxlength="100"
+                  placeholder="Project Name"
+                  required
+                />
+                <button value="cancel" formnovalidate>Cancel</button>
+                <button id="confirmAddProjectBtn" type="submit">Confirm</button>
+              </form>
+            </div>
+          </div>
+          <div id="projectList"></div>
         </div>
-        <div id="mainContentContainer">
-            <div id="task-board">
-                <h3>Your Tasks</h3>
-                <div id="tasksContainer">
-                    
-                </div>
-            </div>               
+      </div>
+      <div id="headerContainer">
+        <div id="header-buttons">
+          <button id="newTask">New Task</button>
         </div>
+      </div>
+      <div id="mainContentContainer">
+        <div id="task-board">
+          <h3>Your Tasks</h3>
+          <div id="tasksContainer"></div>
+        </div>
+      </div>
     </div>
     <div id="taskDialogContainer">
-        <dialog id="taskDialog">
-                <form id="newTaskForm">
-                    <div id="formInputs">
-                        <label for="title">Title</label>
-                        <input type="text" id="title" minlength="3" maxlength="100" required>
-                        <label for="description">Description</label>
-                        <textarea name="description" id="description" minlength="3" maxlength="100" placeholder="Task Description"></textarea>
-                        <label for="dueDate">Due Date?</label>
-                        <input type="date" id="dueDate">
-                        <label for="priority">Priority</label>
-                        <select name="priority" id="priority">
-                            <option value="Low">Low</option>
-                            <option value="Medium">Medium</option>
-                            <option value="High">High</option>  
-                        </select>
-                    </div>
-                    <div>
-                        <button value="cancel" formmethod="dialog" formnovalidate>Cancel</button>
-                        <button id="confirmAddTaskBtn" type="submit">Confirm</button>
-                    </div>
-                </form>
-        </dialog>
+      <dialog id="taskDialog">
+        <form id="newTaskForm">
+          <div id="formInputs">
+            <label for="title">Title</label>
+            <input
+              type="text"
+              id="title"
+              minlength="3"
+              maxlength="100"
+              required
+            />
+            <label for="description">Description</label>
+            <textarea
+              name="description"
+              id="description"
+              minlength="3"
+              maxlength="100"
+              placeholder="Task Description"
+            ></textarea>
+            <label for="dueDate">Due Date?</label>
+            <input type="date" id="dueDate" />
+            <label for="priority">Priority</label>
+            <select name="priority" id="priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div>
+            <button value="cancel" formmethod="dialog" formnovalidate>
+              Cancel
+            </button>
+            <button id="confirmAddTaskBtn" type="submit">Confirm</button>
+          </div>
+        </form>
+      </dialog>
     </div>
-</body>
+  </body>
 </html>

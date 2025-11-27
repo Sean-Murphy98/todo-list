@@ -1,204 +1,207 @@
 /*Imports*/
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
-*, *::before, *::after {
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
 }
 /*Variables*/
-:root{
-    --Sidebar-Color: #d8e4e5;
-    --Logo-And-ButtonsText-Color: white;
-    --Content-Blue: #1992d4;
+:root {
+  --Sidebar-Color: #d8e4e5;
+  --Logo-And-ButtonsText-Color: white;
+  --Content-Blue: #1992d4;
 
-    /*Sizes*/
-    --Rounded-Corners: 10px;
+  /*Sizes*/
+  --Rounded-Corners: 10px;
 }
-*{
-    font-family: "Roboto",serif;
-    box-sizing: border-box;
-    margin: 0px;
-    padding: 0px;
+* {
+  font-family: "Roboto", serif;
+  box-sizing: border-box;
+  margin: 0px;
+  padding: 0px;
 }
 body {
-    min-height: 100vh;
+  min-height: 100vh;
 }
-#fullContainer{
-    display: grid;
-    height: 100vh;
-    min-height: inherit;
-    grid-template: 160px 5fr / 1.25fr 5fr;
-    grid-template-areas:
-        "sidebar header"
-        "sidebar main-content"
+#fullContainer {
+  display: grid;
+  height: 100vh;
+  min-height: inherit;
+  grid-template: 160px 5fr / 1.25fr 5fr;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main-content";
 }
-#sidebarContainer{
-    padding-left: 25px;
-    background-color: var(--Sidebar-Color);
-    grid-area: sidebar;
-    color: white;
-    display: grid;  
-    grid-template-rows: 1fr 5fr;
-    gap: 25px;
+#sidebarContainer {
+  padding-left: 25px;
+  background-color: var(--Sidebar-Color);
+  grid-area: sidebar;
+  color: white;
+  display: grid;
+  grid-template-rows: 1fr 5fr;
+  gap: 25px;
 }
-.filter-white{
-    filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(267deg) brightness(107%) contrast(101%);
+.filter-white {
+  filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(267deg)
+    brightness(107%) contrast(101%);
 }
-#brandingContainer{
-    color: var(--Logo-And-ButtonsText-Color);
-    align-items: center;
-    display: flex;
-    gap: 6px;
+#brandingContainer {
+  color: var(--Logo-And-ButtonsText-Color);
+  align-items: center;
+  display: flex;
+  gap: 6px;
 }
-#navigationContainer{
-    display: flex;
-    gap: 10px;
-    font-size: 20px;
-    flex-direction: column;
-    align-items: flex-start;
+#navigationContainer {
+  display: flex;
+  gap: 10px;
+  font-size: 20px;
+  flex-direction: column;
+  align-items: flex-start;
 }
-#projectListHeader.active{
-    color: var(--Logo-And-ButtonsText-Color);
-    align-items: center;
-    display: flex;
-    gap: 30px;
+#projectListHeader.active {
+  color: var(--Logo-And-ButtonsText-Color);
+  align-items: center;
+  display: flex;
+  gap: 30px;
 }
-#projectListHeader{
-    display: none;
+#projectListHeader {
+  display: none;
 }
-#projectList{
-    padding-left: 8px;
+#projectList {
+  padding-left: 8px;
 }
-#newProjectContainer{
-    display: none;
+#newProjectContainer {
+  display: none;
 }
-#newProjectContainer.active{
-    display: flex;
-    padding-top: 14px;
-    padding-bottom: 14px;
+#newProjectContainer.active {
+  display: flex;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
-#newProject:focus-within{
-    outline: 3px solid var(--Content-Blue);
-    border-radius: var(--Rounded-Corners);
+#newProject:focus-within {
+  outline: 3px solid var(--Content-Blue);
+  border-radius: var(--Rounded-Corners);
 }
-#newProject{
-    display: flex;
+#newProject {
+  display: flex;
 }
-#prjName{
-    padding: 5px;
-    border-radius: 8px 0px 0px 8px;
-    border: hidden;
+#prjName {
+  padding: 5px;
+  border-radius: 8px 0px 0px 8px;
+  border: hidden;
 }
-#confirmAddProjectBtn{
-    border-radius: 0px 8px 8px 0px;
+#confirmAddProjectBtn {
+  border-radius: 0px 8px 8px 0px;
 }
-#newProject > button{
-    border: hidden;
-    padding: 10px;
+#newProject > button {
+  border: hidden;
+  padding: 10px;
 }
-#newProject > button:active{
-    background-color: var(--Content-Blue);
-    color: var(--Logo-And-ButtonsText-Color);
+#newProject > button:active {
+  background-color: var(--Content-Blue);
+  color: var(--Logo-And-ButtonsText-Color);
 }
-#headerContainer{
-    padding-top: 25px;
-    grid-area: header;
-    margin: 10px;
-    background-color: white;
+#headerContainer {
+  padding-top: 25px;
+  grid-area: header;
+  margin: 10px;
+  background-color: white;
 }
-#mainContentContainer{
-    background-color: #1992d4;
-    grid-area: main-content;
-    display: grid;
-    padding-top: 15px;
-    padding-left: 10px;
-}
-
-#addBtn{
-    border: none;
-    background-color: #d9e5e6;
-    padding: 5px 10px;
-}   
-#addBtn:hover{
-    cursor: pointer;
-    background-color: black;
-    border-radius: var(--Rounded-Corners);
-}
-#newTask{
-    border-radius: var(--Rounded-Corners);
-    background-color: #1992d4;
-    padding: 5px 10px;
-    color: var(--Logo-And-ButtonsText-Color);
+#mainContentContainer {
+  background-color: #1992d4;
+  grid-area: main-content;
+  display: grid;
+  padding-top: 15px;
+  padding-left: 10px;
 }
 
-#tasksContainer{
-    margin-top: 10px;
-    display: grid;
-    grid-template: 1fr 1fr 1fr/ 1fr 1fr 1fr 1fr;
-    grid-auto-rows:  1fr
+#addBtn {
+  border: none;
+  background-color: #d9e5e6;
+  padding: 5px 10px;
 }
-#tasksContainer .task{
-    background-color: #e2e8f0;
-    border-radius: 10px;
-    margin: 5px;
-    padding: 10px;
-    height: 180px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+#addBtn:hover {
+  cursor: pointer;
+  background-color: black;
+  border-radius: var(--Rounded-Corners);
 }
-#tasksContainer .task .delete{
-    align-self: flex-end;
-    border: none;
-    background-color: red;
-    color: white;
-    border-radius: 5px;
-    width: 25px;
-    height: 25px;
-    font-weight: bold;
-}
-#tasksContainer .task .delete:hover{
-    cursor: pointer;
-    background-color: darkred;
-}
-#tasksContainer .task p{
-    margin-bottom: 10px;
-    flex-grow: 1;
-}
-.project-button{
-    padding-top: 10px;
-    text-align: left;
-    background-color: #e2e8f0;
-    color: black;
-    border: none;
-    background: none;
-    border-radius: 10px;
-    width: 100%;
-    font-size: 20px;
+#newTask {
+  border-radius: var(--Rounded-Corners);
+  background-color: #1992d4;
+  padding: 5px 10px;
+  color: var(--Logo-And-ButtonsText-Color);
 }
 
-#taskDialogContainer{
-    display: flex;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    min-height: inherit;
-    top: 0;
-    z-index: -1;
+#tasksContainer {
+  margin-top: 10px;
+  display: grid;
+  grid-template: 1fr 1fr 1fr/ 1fr 1fr 1fr 1fr;
+  grid-auto-rows: 1fr;
 }
-#taskDialog:open{
-    display: flex;
-    align-self: center;
-    justify-self: center;
-    border-radius: 10px;
+#tasksContainer .task {
+  background-color: #e2e8f0;
+  border-radius: 10px;
+  margin: 5px;
+  padding: 10px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-#newTaskForm{
-    display: flex;
-    gap: 15px;
-    flex-direction: column;
-    padding: 15px;
-    min-width: 600px;
-    border-radius: 8px;
+#tasksContainer .task .delete {
+  align-self: flex-end;
+  border: none;
+  background-color: red;
+  color: white;
+  border-radius: 5px;
+  width: 25px;
+  height: 25px;
+  font-weight: bold;
 }
-#formInputs > *{
-    width: 100%;
+#tasksContainer .task .delete:hover {
+  cursor: pointer;
+  background-color: darkred;
+}
+#tasksContainer .task p {
+  margin-bottom: 10px;
+  flex-grow: 1;
+}
+.project-button {
+  padding-top: 10px;
+  text-align: left;
+  background-color: #e2e8f0;
+  color: black;
+  border: none;
+  background: none;
+  border-radius: 10px;
+  width: 100%;
+  font-size: 20px;
+}
+
+#taskDialogContainer {
+  display: flex;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  top: 0;
+  z-index: -1;
+}
+#taskDialog:open {
+  display: flex;
+  align-self: center;
+  justify-self: center;
+  border-radius: 10px;
+}
+#newTaskForm {
+  display: flex;
+  gap: 15px;
+  flex-direction: column;
+  padding: 15px;
+  min-width: 600px;
+  border-radius: 8px;
+}
+#formInputs > * {
+  width: 100%;
 }
