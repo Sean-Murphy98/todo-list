@@ -39,7 +39,7 @@
         <div id="mainContentContainer">
             <div id="task-board">
                 <h3>Your Tasks</h3>
-                <div id="task-container">
+                <div id="tasksContainer">
                     
                 </div>
             </div>               
@@ -57,14 +57,14 @@
                         <input type="date" id="dueDate">
                         <label for="priority">Priority</label>
                         <select name="priority" id="priority">
-                            <option value="low">Low</option>
-                            <option value="medium">Medium</option>
-                            <option value="high">High</option>  
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>  
                         </select>
                     </div>
                     <div>
-                    <button value="cancel" formmethod="dialog" formnovalidate>Cancel</button>
-                    <button id="confirmBtn" type="submit">Confirm</button>
+                        <button value="cancel" formmethod="dialog" formnovalidate>Cancel</button>
+                        <button id="confirmAddTaskBtn" type="submit">Confirm</button>
                     </div>
                 </form>
         </dialog>

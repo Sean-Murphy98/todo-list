@@ -3,17 +3,37 @@ import { add, compareAsc, format } from "date-fns";
 import { Task } from './classes/tasks.js';
 import { Project, ProjectList } from './classes/projects.js';
 import { displayAllProjects } from './display/displayProjects.js';
+import { displayAllTasks } from './display/displayTasks.js';
 
 function createDefaultProject() {
     const defaultProject = new Project("My Project");
     return defaultProject;
 }
+
+function render(currentProject) {
+    displayAllTasks(currentProject.tasks);
+    let taskDeletes = document.querySelectorAll(".delete");
+    taskDeletes.forEach((taskDelete) => {
+        console.log("Adding delete event listener to task delete button");
+        taskDelete.addEventListener("click", (event) => {
+            handleDeleteTask(event, currentProject);
+        });
+    });
+}
+function handleDeleteTask(event, currentProject) {
+    console.log("Delete button clicked");
+    const taskId = event.target.parentElement.id;
+    currentProject.deleteTask(taskId);
+    displayAllTasks(currentProject.tasks);
+    render(currentProject);
+}
 // Initial Setup
 const setup = (() => {
     const projectList = new ProjectList();
+    let currentProject;
     if (projectList.projects.length === 0) {
         console.log("No projects found, creating default project.");
-        let currentProject = createDefaultProject();
+        currentProject = createDefaultProject();
         projectList.addProject(currentProject);
     }
     displayAllProjects(projectList.projects);
@@ -44,5 +64,17 @@ const setup = (() => {
         // Show task creation form logic here
         taskDialog.showModal();
     });
+    let newTaskButton = document.getElementById("confirmAddTaskBtn");
+    newTaskButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        const title = document.getElementById("title").value;
+        const description = document.getElementById("description").value;
+        const dueDate = document.getElementById("dueDate").value;
+        const priority = document.getElementById("priority").value;
+        const newTask = new Task(title, description, dueDate, priority);
+        console.log("Creating new task:", newTask);
+        currentProject.addTask(newTask);
+        taskDialog.close();
+        render(currentProject)
+    });
 })();
-

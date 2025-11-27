@@ -1,26 +1,26 @@
 export function displayAllTasks(taskList) {
-    const tasksContainerDiv = document.getElementById('task-container');
+    const tasksContainerDiv = document.getElementById('tasksContainer');
     tasksContainerDiv.innerHTML = ''; // Clear existing projects
-    for (const task in taskList) {
+    for (var i = 0; i < taskList.length; i++) {
         const taskDiv = document.createElement('div');
         taskDiv.classList.add('task');
-        const title = document.createElement('h4');
-        title.textContent = taskList[task].name;
+        const title = document.createElement('h3');
+        title.textContent = taskList[i].name;
         const description = document.createElement('p');
-        description.textContent = taskList[task].description;
+        description.textContent = taskList[i].description;
         const dueDate = document.createElement('p');
-        dueDate.textContent = `Due Date: ${taskList[task].dueDate}`;
+        dueDate.textContent = `Due Date: ${taskList[i].dueDate}`;
         const priority = document.createElement('p');
-        priority.textContent = `Priority: ${taskList[task].priority}`;
+        priority.textContent = `Priority: ${taskList[i].priority}`;
         const deleteButton = document.createElement('button');
         deleteButton.textContent = "X";
-        bookDiv.setAttribute("id", book.id)
+        taskDiv.setAttribute("id", taskList[i].id);
         deleteButton.classList.add("delete")
-        deleteButton.addEventListener("click", () =>{
-            deleteById(bookDiv.id)
-        })
-
         taskDiv.appendChild(title);
+        taskDiv.appendChild(description);
+        taskDiv.appendChild(dueDate);
+        taskDiv.appendChild(priority);
+        taskDiv.appendChild(deleteButton);
         tasksContainerDiv.appendChild(taskDiv);
     }
 }

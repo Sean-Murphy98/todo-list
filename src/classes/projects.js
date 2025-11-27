@@ -6,8 +6,9 @@ export class Project {
     addTask(task) {
         this.tasks.push(task);
     }
-    deleteTask(taskName) {    
-        this.tasks = this.tasks.filter(task => task.name !== taskName);
+    deleteTask(taskId) {    
+        console.log("Deleting task with ID:", taskId);
+        this.tasks = this.tasks.filter(task => task.id !== taskId);
     } 
 }
 
